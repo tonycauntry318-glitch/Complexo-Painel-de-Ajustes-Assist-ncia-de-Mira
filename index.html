@@ -1,0 +1,253 @@
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Configurações - Complexo Favela</title>
+    <style>
+        :root {
+            --bg-principal: rgba(18, 18, 18, 0.95);
+            --bg-card: #262626;
+            --texto-claro: #F5F5F0;
+            --destaque-amarelo: #EAD018;
+            --borda: #3D3D3D;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #111;
+            color: var(--texto-claro);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Container Principal inspirado no tema urbano */
+        .menu-container {
+            width: 420px;
+            background: var(--bg-principal);
+            border: 2px solid var(--borda);
+            border-top: 5px solid var(--destaque-amarelo);
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+        }
+
+        /* Cabeçalho baseado na logo da imagem 1001879713.png */
+        .menu-header {
+            background: linear-gradient(180deg, #1f1f1f, #141414);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--borda);
+        }
+
+        .menu-header h1 {
+            margin: 0;
+            font-size: 26px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--texto-claro);
+        }
+
+        .menu-header span {
+            color: var(--destaque-amarelo);
+            font-weight: bold;
+            font-style: italic;
+            display: block;
+            font-size: 14px;
+            margin-top: 4px;
+            letter-spacing: 1px;
+        }
+
+        /* Corpo do Painel */
+        .menu-body {
+            padding: 20px;
+        }
+
+        .secao {
+            margin-bottom: 20px;
+        }
+
+        .secao-titulo {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+        }
+
+        /* Componentes de Controle (Toggles e Sliders) */
+        .controle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            background: var(--bg-card);
+            padding: 10px 15px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            transition: border 0.2s;
+        }
+
+        .controle-row:hover {
+            border-color: #444;
+        }
+
+        .label-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .label-titulo {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Switch Customizado */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 46px;
+            height: 22px;
+        }
+
+        .switch input { 
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider-switch {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #444;
+            transition: .3s;
+            border-radius: 34px;
+        }
+
+        .slider-switch:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider-switch {
+            background-color: var(--destaque-amarelo);
+        }
+
+        input:checked + .slider-switch:before {
+            transform: translateX(24px);
+            background-color: #111;
+        }
+
+        /* Sliders de Ajuste */
+        .slider-container {
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #aaa;
+            margin-bottom: 5px;
+        }
+
+        .input-range {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #444;
+            outline: none;
+        }
+
+        .input-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--destaque-amarelo);
+            cursor: pointer;
+        }
+
+        /* Rodapé */
+        .menu-footer {
+            padding: 12px;
+            text-align: center;
+            background: #141414;
+            font-size: 11px;
+            color: #666;
+            border-top: 1px solid var(--borda);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="menu-container">
+        <!-- Cabeçalho baseado no conceito "Complexo Favela" -->
+        <div class="menu-header">
+            <h1>Complexo</h1>
+            <span>Painel de Ajustes</span>
+        </div>
+
+        <div class="menu-body">
+            <!-- Seção de Combate -->
+            <div class="secao">
+                <div class="secao-titulo">Assistência de Mira</div>
+                
+                <div class="controle-row">
+                    <div class="label-container">
+                        <span class="label-titulo">Auxílio de Mira (Aimbot)</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox">
+                        <span class="slider-switch"></span>
+                    </label>
+                </div>
+
+                <div class="controle-row">
+                    <div class="label-container">
+                        <span class="label-titulo">Focar Cabeça (Headshot)</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox">
+                        <span class="slider-switch"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Seção de Recoil e FOV -->
+            <div class="secao">
+                <div class="secao-titulo">Estabilização & Campo</div>
+
+                <div class="controle-row">
+                    <div class="label-container">
+                        <span class="label-titulo">Compensação de Recoil</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox">
+                        <span class="slider-switch"></span>
+                    </label>
+                </div>
+
+                <div class="controle-row" style="flex-direction: column; align-items: flex-start;">
+                    <div class="slider-labels" style="width: 100%;">
+                        <span class="label-titulo">Campo de Visão (Aim FOV)</span>
+                        <span id="fov-value" style="color: var(--destaque-amar
+
+
+
+
+
